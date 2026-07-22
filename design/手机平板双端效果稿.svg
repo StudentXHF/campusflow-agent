@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF4F2"/>
+      <stop offset="1" stop-color="#D9ECE8"/>
+    </linearGradient>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#173A44" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" rx="38" fill="url(#canvas)"/>
+  <text x="90" y="90" font-family="Microsoft YaHei, sans-serif" font-size="50" font-weight="700" fill="#102C36">同一个 Agent，适配不同的鸿蒙设备时刻</text>
+  <text x="92" y="138" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#59757B">手机负责即时捕获与确认，平板负责全局规划与证据核验</text>
+
+  <!-- phone -->
+  <g filter="url(#s)" font-family="Microsoft YaHei, sans-serif">
+    <rect x="100" y="195" width="410" height="720" rx="58" fill="#0B2731"/>
+    <rect x="118" y="215" width="374" height="680" rx="44" fill="#F5F9F8"/>
+    <rect x="253" y="229" width="105" height="22" rx="11" fill="#0B2731"/>
+    <text x="150" y="300" font-size="30" font-weight="700" fill="#0D535B">CampusFlow</text>
+    <text x="150" y="333" font-size="16" fill="#6A858A">刚刚从分享入口捕获</text>
+
+    <rect x="145" y="370" width="320" height="390" rx="26" fill="#FFFFFF" stroke="#DDEAE8"/>
+    <rect x="169" y="394" width="122" height="32" rx="16" fill="#D9F5EC"/>
+    <text x="190" y="416" font-size="15" fill="#075E56">待用户确认</text>
+    <text x="169" y="469" font-size="24" font-weight="700" fill="#173A44">提交 C4-AI 初赛作品</text>
+    <text x="169" y="512" font-size="17" fill="#5C777D">截止  7月26日 24:00</text>
+    <text x="169" y="551" font-size="17" fill="#5C777D">材料  设计稿、介绍文档</text>
+    <rect x="169" y="584" width="270" height="65" rx="16" fill="#FFF1CE"/>
+    <text x="187" y="611" font-size="15" fill="#7A4B00">距离截止不足 5 天</text>
+    <text x="187" y="636" font-size="15" fill="#7A4B00">建议今天完成初稿</text>
+    <text x="169" y="688" font-size="15" fill="#48666C">证据：竞赛官方通知截图  ›</text>
+    <rect x="169" y="786" width="270" height="58" rx="20" fill="#74E1C4"/>
+    <text x="267" y="824" text-anchor="middle" font-size="19" font-weight="700" fill="#073C3A">确认行动</text>
+  </g>
+
+  <!-- tablet -->
+  <g filter="url(#s)" font-family="Microsoft YaHei, sans-serif">
+    <rect x="610" y="235" width="900" height="610" rx="48" fill="#0B2731"/>
+    <rect x="630" y="255" width="860" height="570" rx="32" fill="#F5F9F8"/>
+    <rect x="660" y="286" width="800" height="75" rx="22" fill="#0D535B"/>
+    <text x="690" y="333" font-size="28" font-weight="700" fill="#FFFFFF">本周行动驾驶舱</text>
+    <text x="1330" y="329" text-anchor="end" font-size="16" fill="#CFE8E5">3 项待确认 · 1 项存在冲突</text>
+
+    <rect x="660" y="385" width="300" height="405" rx="22" fill="#FFFFFF" stroke="#DDEAE8"/>
+    <text x="690" y="430" font-size="21" font-weight="700" fill="#173A44">任务时间线</text>
+    <circle cx="700" cy="486" r="9" fill="#74E1C4"/>
+    <line x1="700" y1="495" x2="700" y2="700" stroke="#CCE5E0" stroke-width="4"/>
+    <text x="727" y="482" font-size="15" fill="#6A858A">今天</text>
+    <text x="727" y="512" font-size="18" font-weight="700" fill="#173A44">完成初赛创意稿</text>
+    <circle cx="700" cy="584" r="9" fill="#F5A623"/>
+    <text x="727" y="580" font-size="15" fill="#6A858A">7月25日</text>
+    <text x="727" y="610" font-size="18" font-weight="700" fill="#173A44">平台预提交</text>
+    <circle cx="700" cy="680" r="9" fill="#0D535B"/>
+    <text x="727" y="676" font-size="15" fill="#6A858A">7月26日</text>
+    <text x="727" y="706" font-size="18" font-weight="700" fill="#173A44">初赛截止</text>
+
+    <rect x="985" y="385" width="475" height="405" rx="22" fill="#FFFFFF" stroke="#DDEAE8"/>
+    <text x="1018" y="430" font-size="21" font-weight="700" fill="#173A44">字段证据与核验</text>
+    <text x="1018" y="478" font-size="15" fill="#6A858A">截止时间</text>
+    <rect x="1018" y="496" width="405" height="72" rx="16" fill="#EAF5F3"/>
+    <text x="1040" y="527" font-size="17" fill="#244A52">“2026年7月26日 24:00”</text>
+    <text x="1040" y="552" font-size="14" fill="#6A858A">来源：官方竞赛规程 · 置信度 93%</text>
+    <text x="1018" y="610" font-size="15" fill="#6A858A">材料清单</text>
+    <g fill="#EAF5F3">
+      <rect x="1018" y="630" width="105" height="42" rx="16"/>
+      <rect x="1136" y="630" width="105" height="42" rx="16"/>
+      <rect x="1254" y="630" width="145" height="42" rx="16"/>
+    </g>
+    <g font-size="15" fill="#31545B">
+      <text x="1040" y="657">创意描述</text>
+      <text x="1168" y="657">设计稿</text>
+      <text x="1272" y="657">作品介绍文档</text>
+    </g>
+    <rect x="1018" y="714" width="405" height="48" rx="16" fill="#0D535B"/>
+    <text x="1220" y="745" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">打开原始证据</text>
+  </g>
+
+  <g font-family="Microsoft YaHei, sans-serif">
+    <rect x="166" y="930" width="1268" height="44" rx="22" fill="#D1E9E4"/>
+    <text x="800" y="959" text-anchor="middle" font-size="20" fill="#31545B">跨设备共享的不是聊天记录，而是经过确认、可追溯的行动状态</text>
+  </g>
+</svg>

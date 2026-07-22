@@ -1,0 +1,9 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "CampusFlow HarmonyOS client",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hvigor-ohos-plugin": "5.0.0"
+  }
+}
+

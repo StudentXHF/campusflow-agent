@@ -1,0 +1,9 @@
+{
+  "string": [
+    { "name": "app_name", "value": "CampusFlow" },
+    { "name": "module_desc", "value": "校园事务证据链智能体" },
+    { "name": "EntryAbility_desc", "value": "CampusFlow main ability" },
+    { "name": "EntryAbility_label", "value": "CampusFlow" }
+  ]
+}
+

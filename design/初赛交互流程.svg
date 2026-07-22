@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071A2B"/>
+      <stop offset="1" stop-color="#123C4A"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.24"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#74E1C4"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+  <text x="100" y="105" fill="#F4FAFA" font-family="Microsoft YaHei, sans-serif" font-size="54" font-weight="700">CampusFlow 校园事务证据链智能体</text>
+  <text x="102" y="155" fill="#A8C8CC" font-family="Microsoft YaHei, sans-serif" font-size="25">从碎片通知到可信行动，让 AI 在正确的时间主动出现</text>
+
+  <g filter="url(#shadow)" font-family="Microsoft YaHei, sans-serif">
+    <rect x="95" y="245" width="250" height="420" rx="30" fill="#F7FBFB"/>
+    <text x="130" y="305" fill="#0B2834" font-size="30" font-weight="700">① 随手采集</text>
+    <g fill="#DCEFED">
+      <rect x="130" y="350" width="180" height="58" rx="18"/>
+      <rect x="130" y="430" width="180" height="58" rx="18"/>
+      <rect x="130" y="510" width="180" height="58" rx="18"/>
+    </g>
+    <g fill="#24444D" font-size="23">
+      <text x="172" y="388">群聊截图</text>
+      <text x="172" y="468">学校通知</text>
+      <text x="172" y="548">照片 / 语音</text>
+    </g>
+    <text x="130" y="620" fill="#56747A" font-size="19">手机：捕获发生的此刻</text>
+
+    <rect x="475" y="245" width="280" height="420" rx="30" fill="#0E5962"/>
+    <text x="515" y="305" fill="#FFFFFF" font-size="30" font-weight="700">② Agent 理解</text>
+    <circle cx="615" cy="415" r="68" fill="#74E1C4"/>
+    <path d="M580 420 L607 447 L653 390" fill="none" stroke="#08363E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#D6F8EF" font-size="21">
+      <text x="525" y="530">• 提取时间 / 地点 / 材料</text>
+      <text x="525" y="570">• 定位原文证据</text>
+      <text x="525" y="610">• 识别歧义与冲突</text>
+    </g>
+
+    <rect x="885" y="245" width="260" height="420" rx="30" fill="#F7FBFB"/>
+    <text x="925" y="305" fill="#0B2834" font-size="30" font-weight="700">③ 确认行动</text>
+    <rect x="925" y="350" width="180" height="210" rx="22" fill="#EAF5F3"/>
+    <text x="950" y="395" fill="#0B2834" font-size="22" font-weight="700">提交初赛作品</text>
+    <text x="950" y="435" fill="#43636A" font-size="18">7月26日 24:00</text>
+    <text x="950" y="472" fill="#43636A" font-size="18">材料：设计稿、介绍</text>
+    <rect x="950" y="500" width="130" height="38" rx="19" fill="#74E1C4"/>
+    <text x="985" y="526" fill="#08363E" font-size="17">查看证据</text>
+    <text x="925" y="610" fill="#56747A" font-size="19">不确定时先追问，不擅自执行</text>
+
+    <rect x="1275" y="245" width="230" height="420" rx="30" fill="#F7FBFB"/>
+    <text x="1315" y="305" fill="#0B2834" font-size="30" font-weight="700">④ 主动服务</text>
+    <circle cx="1390" cy="420" r="75" fill="#FFE6A7"/>
+    <path d="M1390 365 C1355 365 1345 395 1345 425 L1345 460 L1435 460 L1435 425 C1435 395 1425 365 1390 365 Z" fill="#F5A623"/>
+    <circle cx="1390" cy="472" r="13" fill="#F5A623"/>
+    <text x="1315" y="560" fill="#24444D" font-size="21">手机：即时提醒</text>
+    <text x="1315" y="600" fill="#24444D" font-size="21">平板：全局规划</text>
+  </g>
+
+  <g stroke="#74E1C4" stroke-width="7" fill="none" marker-end="url(#arrow)">
+    <path d="M360 455 L455 455"/>
+    <path d="M770 455 L865 455"/>
+    <path d="M1160 455 L1255 455"/>
+  </g>
+
+  <rect x="95" y="750" width="1410" height="78" rx="28" fill="#092F3A" stroke="#2C6E72"/>
+  <text x="800" y="800" text-anchor="middle" fill="#DFF8F1" font-family="Microsoft YaHei, sans-serif" font-size="25">证据可追溯 · 行动需确认 · 状态可同步 · 失败有回退</text>
+</svg>
+
