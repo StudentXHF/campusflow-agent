@@ -1,140 +1,166 @@
-# CampusFlow 校园事务证据链智能体
+# 校园事务证据链智能体（CampusFlow）
 
-> 把散落在群聊截图、学校通知、课件、照片和语音里的校园事务，变成带原始证据、会识别冲突、会主动提醒、可跨手机和平板协同的行动卡片。
+> 把群聊、通知、图片转写和语音转写中的校园事务，变成有据、可问、可控、可回退的跨端行动卡。
 
-## 1. 参赛定位
+## 参赛定位
 
-- 赛事：第九届（2026）“中国高校计算机大赛—人工智能创意赛”
+- 赛事：第九届（2026）中国高校计算机大赛—人工智能创意赛
 - 赛道：鸿蒙赛道
-- 作品方向：**Agent 创新**
-- 交付形态：HarmonyOS 手机/平板应用 + Agent 服务 + 后续小艺 Agent/Skill 接入
-- 项目代号：`CampusFlow`
+- 方向：Agent 创新
+- 正式作品名：**校园事务证据链智能体**
+- 形态：HarmonyOS 手机/平板应用 + FastAPI Agent 服务
+- 初赛截止：2026 年 7 月 26 日 24:00
 
-本项目不做“聊天框套大模型”。核心闭环是：
+CampusFlow 不做“聊天框套模型”。它围绕校园通知建立完整行动闭环：
 
 ```text
-群聊截图 / 通知 / 课件 / 拍照 / 语音
-              ↓
-      多模态事务抽取 Agent
-              ↓
-时间、地点、材料、责任人、置信度、原始证据
-              ↓
-    冲突检测 + 歧义追问 + 用户确认
-              ↓
-手机即时采集 / 平板全局规划 / 系统级主动提醒
+粘贴/分享/OCR/语音转写
+        ↓
+规则 + 可选大模型结构化抽取
+        ↓
+时间、地点、材料、置信度、字段证据
+        ↓
+冲突检测 / 最小化澄清 / 用户确认门控
+        ↓
+行动卡持久化 / 手机即时处理 / 平板全局规划
 ```
 
-## 2. 为什么选择 Agent 创新而不是应用创新
+## 已完成能力
 
-规程允许 Agent 方向包含 Agent 或 Skills，且不限定开发框架。CampusFlow 的创新主体是“理解上下文并自主完成事务抽取、核验、规划和主动服务”的 Agent；HarmonyOS 应用是完整、可演示的交互载体。因此报名方向保持 Agent 创新，同时利用手机和平板体现鸿蒙全场景价值。
+### Agent 服务
 
-## 3. 当前阶段最重要的截止时间
+- 文本通知抽取：绝对日期、相对日期、24:00、地点、材料；
+- 每个字段保存原文片段、来源和字符位置；
+- 模糊或非法时间进入澄清状态，禁止直接确认；
+- 30 分钟窗口冲突检测和临近截止预警；
+- 澄清、确认、完成、忽略的状态机与操作历史；
+- SQLite 持久化，服务重启后行动卡仍存在；
+- OpenAI 兼容模型适配器，模型不可用时安全回退规则；
+- FastAPI 接口、Swagger 文档、CORS 和概览统计；
+- 17 项自动化测试与真实 HTTP 冒烟脚本。
 
-**初赛报名及作品提交截止：2026 年 7 月 26 日 24:00。**
+### HarmonyOS 客户端
 
-初赛必交：
+- Stage 模型，支持 phone/tablet；
+- ArkUI 自适应双栏：手机聚焦当前行动，平板展示驾驶舱；
+- 通知输入、行动卡、状态、材料、警告和字段级证据；
+- 澄清、确认、完成、忽略按钮真实调用服务端；
+- 断网或服务异常时切换内置 Mock，不中断演示。
 
-1. 创意描述：一句话描述关键创新点；
-2. 设计稿：效果图或交互流程图；
-3. 作品介绍文档：背景、功能、实现路径与市场前景，不超过 800 字；
-4. Demo 初赛可选，但有实际演示价值加分，项目优先做出最小闭环。
+尚需 DevEco Studio/真机完成的能力：系统分享入口、图片 OCR、语音采集、系统通知和真正的跨设备流转。当前版本已经预留数据接口，但不会把未验证能力冒充成已实现。
 
-现成草稿见：
-
-- [比赛规则摘要](docs/比赛规则摘要.md)
-- [初赛提交材料草稿](docs/初赛提交材料草稿.md)
-- [产品与技术方案](docs/产品与技术方案.md)
-- [开发路线图](docs/开发路线图.md)
-- [团队分工建议](docs/团队分工建议.md)
-- [HarmonyOS 技术路线](docs/HarmonyOS技术路线.md)
-
-![CampusFlow 初赛交互流程](design/初赛交互流程.png)
-
-![CampusFlow 手机与平板双端效果稿](design/手机平板双端效果稿.png)
-
-## 4. 项目结构
+## 项目结构
 
 ```text
 campusflow-agent/
-├─ harmony-app/             HarmonyOS Stage 模型应用骨架（ArkTS/ArkUI）
-├─ agent-service/           可独立测试的 Agent 服务（Python/FastAPI）
-├─ design/                  初赛流程图与后续视觉稿
-├─ docs/                    比赛摘要、初赛文案、技术方案和路线图
+├─ agent-service/
+│  ├─ src/campusflow/       抽取器、模型适配、状态机、SQLite、API
+│  ├─ tests/                单元测试和接口测试
+│  └─ examples/             可直接发送的 HTTP 请求
+├─ harmony-app/             HarmonyOS Stage/ArkUI 工程
+├─ scripts/                 一键启动与 HTTP 冒烟测试
+├─ design/                  交互流程与双端效果稿
+├─ docs/                    方案、测试、演示、提交材料
 └─ README.md
 ```
 
-## 5. 立即开始
-
-### 5.1 运行 Agent 服务
+## 一键运行 Agent 服务
 
 需要 Python 3.11+。
 
 ```powershell
-cd agent-service
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-uvicorn campusflow.api:app --reload --port 8000
+cd "E:\竞赛\C4-AI 人工智能创意赛\campusflow-agent"
+.\scripts\run-demo.ps1
 ```
 
-打开 `http://127.0.0.1:8000/docs`，调用 `POST /api/v1/captures`。服务默认使用可复现的规则抽取器，不配置模型 API 也能演示；后续接入大模型时仍保留规则结果作为安全回退。
+启动后打开：
 
-### 5.2 运行核心测试（无需安装第三方依赖）
+- Swagger：<http://127.0.0.1:8000/docs>
+- 健康检查：<http://127.0.0.1:8000/health>
+
+另开一个 PowerShell 验证完整流程：
+
+```powershell
+.\scripts\smoke-test.ps1
+```
+
+手动安装与运行：
 
 ```powershell
 cd agent-service
-$env:PYTHONPATH="src"
-python -m unittest discover -s tests -v
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m uvicorn campusflow.api:app --reload --port 8000
 ```
 
-### 5.3 打开鸿蒙应用
+## 运行测试
+
+```powershell
+cd agent-service
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+当前基线：**17 passed**。
+
+## 主要 API
+
+| 方法 | 路径 | 作用 |
+|---|---|---|
+| GET | `/health` | 服务、抽取模式和存储健康状态 |
+| POST | `/api/v1/captures` | 采集通知并生成行动卡 |
+| GET | `/api/v1/actions` | 查询行动卡，可按状态过滤 |
+| GET | `/api/v1/actions/{id}` | 获取单张行动卡 |
+| POST | `/api/v1/actions/{id}/clarify` | 补充明确时间/地点/材料 |
+| POST | `/api/v1/actions/{id}/confirm` | 用户确认 |
+| POST | `/api/v1/actions/{id}/complete` | 标记完成 |
+| POST | `/api/v1/actions/{id}/dismiss` | 忽略但保留记录 |
+| GET | `/api/v1/overview` | 驾驶舱统计 |
+
+示例请求见 [demo_requests.http](agent-service/examples/demo_requests.http)。
+
+## 可选大模型配置
+
+默认不需要密钥，规则模式可离线演示。需要使用 OpenAI 兼容接口时复制 `agent-service/.env.example` 中的变量到当前终端环境：
+
+```powershell
+$env:CAMPUSFLOW_LLM_BASE_URL="https://your-provider.example/v1"
+$env:CAMPUSFLOW_LLM_API_KEY="..."
+$env:CAMPUSFLOW_LLM_MODEL="..."
+```
+
+只有同时提供地址、密钥和模型时才启用。模型返回的证据必须逐字存在于原文，否则结果被拒绝并保留规则结果。
+
+## 打开 HarmonyOS 应用
 
 1. 使用 DevEco Studio 打开 `harmony-app/`；
-2. 若本机 SDK 与 `build-profile.json5` 不一致，以 DevEco Studio 自动迁移后的版本为准；
-3. 先运行内置 Mock 数据验证手机/平板自适应布局；
-4. 服务端启动后，把 `CampusFlowApi.ets` 中地址改为同一局域网电脑地址，并申请网络权限；
-5. 分别在手机和平板安装，录制“手机采集—平板规划”的完整故事线。
+2. 让 IDE 根据本机 SDK 完成迁移和签名；
+3. 电脑启动 Agent 服务，并确认手机/平板与电脑在同一局域网；
+4. 将 `CampusFlowApi.ets` 的默认地址改成电脑局域网 IP，例如 `http://192.168.1.8:8000`；
+5. 分别运行 phone 和 tablet，完成真机联调；
+6. 服务未连接时应用会显示 Mock 行动卡，可先检查界面。
 
-当前工程把兼容性放在首位，暂以 HarmonyOS 5.0.0(12) 作为基线。开发前应记录两台设备的系统版本和本机已安装 SDK；小艺端 A2A、HarmonyOS 7/API 26 等新能力采用功能开关接入，不让预览能力阻塞基本 Demo。
+## 文档入口
 
-## 6. 第一周任务顺序
+- [详细技术实现方案](docs/详细技术实现方案.md)
+- [产品与技术方案](docs/产品与技术方案.md)
+- [测试报告](docs/测试报告.md)
+- [演示与答辩脚本](docs/演示与答辩脚本.md)
+- [提交检查清单](docs/提交检查清单.md)
+- [开发路线图](docs/开发路线图.md)
+- [初赛正式材料](docs/初赛提交材料/)
 
-### P0：7 月 22—26 日，确保初赛提交
+## 安全边界
 
-1. 队员确认作品名、团队名和报名方向仍为 Agent 创新；
-2. 修改 `docs/初赛提交材料草稿.md` 中的占位信息；
-3. 将 `design/初赛交互流程.svg` 导出为 PNG，补充 3—5 张产品界面效果图；
-4. 在 7 月 25 日前完成平台预提交，避免截止日网络或格式问题；
-5. 对照官方模板提交最终材料。
+- 未经用户确认，不写入外部日历、不发送消息、不代替用户提交；
+- 大模型输出必须有原文证据，缺少证据就回退；
+- 手机号、邮箱和报名表仅保存在私有仓库与正式材料中；
+- 演示数据不得使用未经授权的真实群聊或他人隐私；
+- 仓库若改为公开，必须先删除正式报名文档和所有个人信息。
 
-### P1：初赛后两周，完成最小闭环
+## 初赛前仍需人工完成
 
-1. 分享/粘贴一条校园通知；
-2. Agent 抽取时间、地点、材料及证据片段；
-3. 对低置信度字段主动追问；
-4. 用户确认后生成行动卡；
-5. 手机显示即时提醒，平板显示全局时间线。
-
-### P2：复赛前，形成鸿蒙技术亮点
-
-1. 接入拍照/图库、语音输入和系统分享入口；
-2. 接入通知或日历能力（以用户明确授权为前提）；
-3. 实现手机和平板自适应布局及跨设备状态同步；
-4. 评估接入小艺端 A2A、Agent Framework Kit 或 Skill；
-5. 完成可复现测试、5 分钟演示视频和源代码压缩包。
-
-## 7. 成功判据
-
-- 任何自动生成的任务都能回看原始证据；
-- 低置信度信息不会被静默写入日程，而是向用户追问；
-- 同一任务在手机和平板上保持一致状态；
-- 演示断网或模型 API 失败时仍有可运行的回退路径；
-- 5 分钟内能够完整讲清“痛点—采集—理解—确认—主动服务—跨设备”。
-
-## 8. 官方约束提醒
-
-- 作品核心创意和主要开发过程必须在比赛期间独立完成；
-- 初赛、复赛、总决赛分别独立评分；
-- 复赛 Agent 作品必须提交完整工程源代码或小艺开放平台测试态 Agent；
-- 演示视频不超过 5 分钟；作品说明文档主体不超过 20 页；
-- 最终时间和格式以比赛官网、QQ群/微信群最新通知为准。
+- 队长补充参赛学校、团队名称和指导教师；
+- 两名成员核对毕业时间等报名信息；
+- 全体成员和指导教师签名并填写日期；
+- 在 DevEco Studio 完成一次真机编译/安装；
+- 平台预提交并核对 PDF 显示、文件名和截止时间。

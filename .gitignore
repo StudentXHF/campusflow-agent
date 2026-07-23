@@ -16,3 +16,7 @@ agent-service/**/__pycache__/
 agent-service/data/*.db
 agent-service/data/*.json
 !agent-service/data/.gitkeep
+
+/2026中国高校计算机大赛人工智能创意赛初赛（鸿蒙赛道）作品说明文档模板/
+*.egg-info/
+.coverage

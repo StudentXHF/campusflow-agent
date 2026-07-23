@@ -1,0 +1,26 @@
+### Health
+GET http://127.0.0.1:8000/health
+
+### Capture a complete notice
+POST http://127.0.0.1:8000/api/v1/captures
+Content-Type: application/json
+
+{
+  "content": "课程汇报\n截止：2026-07-25 15:00\n地点：主楼101\n材料：PPT、讲稿",
+  "source": "demo-notice"
+}
+
+### Capture an ambiguous notice
+POST http://127.0.0.1:8000/api/v1/captures
+Content-Type: application/json
+
+{
+  "content": "请下周提交报名表",
+  "source": "group-chat"
+}
+
+### List cards
+GET http://127.0.0.1:8000/api/v1/actions
+
+### Overview
+GET http://127.0.0.1:8000/api/v1/overview
