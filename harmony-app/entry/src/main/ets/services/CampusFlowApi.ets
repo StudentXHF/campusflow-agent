@@ -1,6 +1,15 @@
 import { http } from '@kit.NetworkKit';
 import { ActionItem } from '../models/ActionModels';
 
+interface CapturePayload {
+  content: string;
+  source: string;
+}
+
+interface ClarifyPayload {
+  due_at: string;
+}
+
 export class CampusFlowApi {
   private readonly baseUrl: string;
 
@@ -11,31 +20,35 @@ export class CampusFlowApi {
   private async requestJson(
     path: string,
     method: http.RequestMethod,
-    data?: object
+    data?: string
   ): Promise<object> {
     const request = http.createHttp();
     try {
-      const response = await request.request(`${this.baseUrl}${path}`, {
+      const options: http.HttpRequestOptions = {
         method,
-        header: { 'Content-Type': 'application/json' },
-        extraData: data ? JSON.stringify(data) : undefined,
+        extraData: data,
         connectTimeout: 10_000,
         readTimeout: 20_000
-      });
+      };
+      const response = await request.request(`${this.baseUrl}${path}`, options);
       if (response.responseCode < 200 || response.responseCode >= 300) {
         throw new Error(`Agent service returned ${response.responseCode}`);
       }
       return JSON.parse(response.result.toString()) as object;
+    } catch (_) {
+      throw new Error('Network request failed. Please check the agent service connection.');
     } finally {
       request.destroy();
     }
   }
 
   async capture(content: string, source: string = 'harmony-app'): Promise<ActionItem> {
-    return await this.requestJson('/api/v1/captures', http.RequestMethod.POST, {
+    const payload: CapturePayload = {
       content,
       source
-    }) as ActionItem;
+    };
+    return await this.requestJson('/api/v1/captures', http.RequestMethod.POST,
+      JSON.stringify(payload)) as ActionItem;
   }
 
   async listActions(): Promise<ActionItem[]> {
@@ -43,10 +56,11 @@ export class CampusFlowApi {
   }
 
   async clarify(actionId: string, dueAt: string): Promise<ActionItem> {
+    const payload: ClarifyPayload = { due_at: dueAt };
     return await this.requestJson(
       `/api/v1/actions/${encodeURIComponent(actionId)}/clarify`,
       http.RequestMethod.POST,
-      { due_at: dueAt }
+      JSON.stringify(payload)
     ) as ActionItem;
   }
 

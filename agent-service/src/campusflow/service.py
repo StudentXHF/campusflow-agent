@@ -37,10 +37,7 @@ class CampusFlowService:
         actions = self.repository.list()
         if status is not None:
             actions = [item for item in actions if item.status == status]
-        return sorted(
-            actions,
-            key=lambda item: (item.due_at is None, item.due_at or datetime.max, item.created_at),
-        )
+        return sorted(actions, key=lambda item: item.updated_at, reverse=True)
 
     def clarify(
         self,

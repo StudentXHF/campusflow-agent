@@ -39,6 +39,9 @@ struct Index {
   }
 
   private async capture(): Promise<void> {
+    if (this.loading) {
+      return;
+    }
     if (this.inputText.trim().length < 2) {
       this.message = '请先粘贴一条通知';
       return;
@@ -286,7 +289,7 @@ struct Index {
         }.width('100%')
       }
       .padding({ left: 20, right: 20, top: 18, bottom: 32 })
-      .width('100%').minHeight('100%').backgroundColor('#F3F8F7')
+      .width('100%').backgroundColor('#F3F8F7')
     }.width('100%').height('100%')
   }
 }

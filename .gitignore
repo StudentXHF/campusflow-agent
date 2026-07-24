@@ -18,5 +18,7 @@ agent-service/data/*.json
 !agent-service/data/.gitkeep
 
 /2026中国高校计算机大赛人工智能创意赛初赛（鸿蒙赛道）作品说明文档模板/
+# 队长提供的填写来源，保留本地；提交材料目录存放已核验的最终版本。
+docs/01-作品说明文档-Agent.docx
 *.egg-info/
 .coverage

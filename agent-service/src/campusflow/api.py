@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -84,8 +84,11 @@ def get_action(action_id: str) -> dict:
 
 
 @app.post("/api/v1/captures", status_code=201)
-def create_capture(payload: CaptureRequest) -> dict:
+async def create_capture(request: Request) -> dict:
     try:
+        # HarmonyOS NetworkKit can send a JSON string without a Content-Type
+        # header. Parse the raw body so the capture flow stays interoperable.
+        payload = CaptureRequest.model_validate_json(await request.body())
         return service.ingest(
             content=payload.content,
             source=payload.source,
@@ -96,8 +99,11 @@ def create_capture(payload: CaptureRequest) -> dict:
 
 
 @app.post("/api/v1/actions/{action_id}/clarify")
-def clarify_action(action_id: str, payload: ClarificationRequest) -> dict:
+async def clarify_action(action_id: str, request: Request) -> dict:
     try:
+        # Keep clarification compatible with HarmonyOS NetworkKit requests that
+        # provide JSON text without a Content-Type header.
+        payload = ClarificationRequest.model_validate_json(await request.body())
         return service.clarify(
             action_id,
             title=payload.title,
